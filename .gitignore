@@ -1,0 +1,11 @@
+# Large raw data are not versioned (public assemblies are cited by accession)
+*.faa
+*.fasta
+*.fa
+*.fastq
+*.fq
+*.gz
+__pycache__/
+*.pyc
+.DS_Store
+_tmp*/

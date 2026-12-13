@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "Reproducibility package for: Comparative genomic prioritization of candidate proteins associated with an unresolved oxidative step in brown algal fucoxanthin biosynthesis"
+authors:
+  - family-names: Fukaya
+    given-names: Yuki
+    orcid: "https://orcid.org/0009-0001-0285-6756"
+    affiliation: "Independent Researcher, Higashiomi, Japan"
+version: "1.0.0"
+date-released: "2026-12-13"
+license: MIT
+doi: "10.5281/zenodo.25155856"  # Zenodo dataset record
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25156000"
+    description: "Zenodo preprint record"
+keywords:
+  - fucoxanthin
+  - brown algae
+  - comparative genomics
+  - orthogroups
+  - phylogenetic profiling
