@@ -1,0 +1,47 @@
+# 再現環境定義（2026-12-13作成、最終監査P0対応 第2段）
+# 注意: これは元解析のロックファイルではなく、versions.md と実環境
+# (tools/env-predict, tools/env-ortho25, tools/env-miniprot の conda-meta、
+#  2026-12-13実測) から転記して新規作成した公開用定義である。
+# 元解析は3つのconda環境＋システムPythonに分散していた（versions.md参照）。
+# 単一環境への統合可否（特に python 3.14/3.15 系依存）は未検証であり、
+# 解決に失敗する場合は versions.md の環境別構成を再現すること。
+# 未確認の版は固定せずコメントに明記した（推測で埋めていない）。
+name: brown-fucoxanthin-candidates
+channels:
+  - bioconda
+  - conda-forge
+dependencies:
+  # --- 遺伝子予測・相同性検索（env-predict 実測） ---
+  - metaeuk=7.bba0d80        # 感度4.0、系統群別パネル、leave-one-out
+  - mmseqs2=20.ae60e         # 感度5.7、max-seqs 50、e<=0.001（版は2026-12-13実環境で確認。旧versions.mdでは未確認だった）
+  - diamond=2.2.9            # blastp --very-sensitive 等
+  - hmmer=3.4                # hmmsearch/hmmscan --cut_ga
+  # --- オルソグループ・系統樹（env-ortho25 実測） ---
+  - orthofinder=2.5.5        # MCL inflation 1.5。3.2は起動バグで不使用
+  - mcl=22.282
+  - mafft=7.525              # --auto、ギャップ率>50%列除去は自作処理
+  - iqtree=3.1.4             # LG+F+G4、UFBoot 1000
+  - fasttree=2.2.0           # env-ortho25同梱（OrthoFinder依存。主解析での直接使用は未確認）
+  - blast=2.17.0             # env-ortho25実測（tblastn補助指標等）
+  # --- ゲノム直接検索（env-miniprot 実測） ---
+  - miniprot=0.18            # 0.18-r281。--outs=0.5 --outc=0.05 -p 0.5 --trans 等
+  # --- Python（スクリプト実行系。段ごとの使用インタプリタは未確認） ---
+  # システムPython 3.12.3（2026-12-13実測、pip一覧あり）と
+  # env-predict python 3.14.10 / env-ortho25 python 3.15.2 が併存していた。
+  # ここではシステム側の実測版を固定する。段により異なる可能性がある。
+  - python=3.12
+  - numpy=1.26.4             # システム pip 実測（env側は2.5.5）
+  - scipy=1.11.4             # システム pip 実測（env-ortho25は1.18.1）
+  - matplotlib=3.6.3         # システム pip 実測
+  - pandas=2.1.4             # システム pip 実測（import使用箇所は限定的・未確認）
+  - openpyxl=3.1.2           # システム pip 実測
+  # --- 未確認・固定しないもの ---
+  # - NCBI Datasets CLI: 18.42.0 と各段reportに記載（2026-12-12取得）。
+  #   実バイナリは現環境に残っておらず2026-12-13再測不可。必要なら
+  #   ncbi-datasets-cli=18.42.0 相当を別途導入すること（conda版の存在は未確認）。
+  # - Pfam HMMリリース番号: 未確認（個別モデル版は結果ファイルに残る。
+  #   例 PF03171.28 / PF14226.14 / PF01494.27）。InterPro公式HMMから2026-12-12取得。
+  # - UniProt Swiss-Protリリース番号: 未確認（576,073本、2026-12-12取得）。
+  # - ESMFold API / Foldseek / AlphaFold DB v6: ウェブAPI依存、版は取得日2026-12-12で代替。
+  # - AUGUSTUS: env-predict作成時に augustus=3.5.0 指定だが実測conda-metaは3.1。
+  #   主解析（MetaEuk B17）では不使用のため固定しない。
