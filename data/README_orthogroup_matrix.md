@@ -11,7 +11,7 @@
 |---|---|
 | `orthogroup_count_matrix_27514x17.csv` | 27,514 OG × 17種のメンバー数（カウント）＋要約列 |
 | `orthogroup_presence_matrix_27514x17.csv` | 同、在不在（1/0）。カウント>0を1とした機械変換 |
-| `orthogroup_members_27514.tsv` | OGごとのメンバーID一覧（セミコロン区切り） |
+| `orthogroup_members_27514_part1.tsv` 〜 `part4.tsv` | OGごとのメンバーID一覧（セミコロン区切り）。GitHubのファイルサイズ制限のため4分割。`cat orthogroup_members_27514_part*.tsv > orthogroup_members_27514.tsv` で復元できる（完全版はZenodoデータセットDOI 10.5281/zenodo.25155856 のzipにも収録） |
 
 ## 列定義（count matrix）
 
