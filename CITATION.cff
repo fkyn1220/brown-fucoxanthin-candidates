@@ -6,8 +6,8 @@ authors:
     given-names: Yuki
     orcid: "https://orcid.org/0009-0001-0285-6756"
     affiliation: "Independent Researcher, Higashiomi, Japan"
-version: "1.0.0"
-date-released: "2026-12-13"
+version: "1.0.1"
+date-released: "2026-12-14"
 license: MIT
 doi: "10.5281/zenodo.25155856"  # Zenodo dataset record
 identifiers:

@@ -33,3 +33,14 @@ published, the journal article. See `CITATION.cff`.
 
 ## License
 See `LICENSE` (MIT, for original scripts) and `LICENSES.md` for the layered terms.
+
+## Change history
+
+- 2026-12-14: Corrections following an independent re-verification of
+  OG0010211 (including re-acquisition and re-search of all 30 genomes).
+  OG0010211 calls in `accessions_30species.csv` now match the manuscript
+  and its Table 3 (6 species corrected; present 7 / weak 5 / absent 18).
+  Added `verification_notes_2026-12-14.md` (best-hit scoring rule, pocket
+  volume definitions and parameters, untraceable OG0012461 218.6 Å³
+  source, *Schizocladia* PF01494 coverage 0.63). No manuscript values
+  changed.

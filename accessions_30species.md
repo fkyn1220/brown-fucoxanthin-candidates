@@ -24,3 +24,14 @@
   OG0010211拡張408aaモデル（下限）にもアクセッションはない。
 - ゲノムFASTAは検索後削除済みの種が多い。再現は本表のアセンブリ
   アクセッションからNCBI Datasetsで再取得することが前提。
+
+## 2026-12-14 修正
+
+OG0010211判定列が旧クエリ基準（present 7／weak 1／absent 22）のまま
+原稿・Table 3（7／5／18）と6種不一致だったため修正した
+（weakへ: Phaeothamnion、Phaeosaccion、Prymnesium、Rebecca、
+Pelagomonas calceolata。absentへ: Skeletonema costatum）。
+判定はbest-hit規則（coverage×identity最大の単一ヒット）に依存し、
+any-query読みではRebecca billardiaeがpresent到達（id 0.3047）で
+present 8になる。詳細は `verification_notes_2026-12-14.md`。
+原稿本文の数値に変更はない。
